@@ -15,13 +15,15 @@
             --caution-yellow: #ffe600;
             --traffic-orange: #ff5500;
             --cyber-cyan: #00f0ff;
-            --bg-dark: #070709;
-            --card-bg: #121216;
+            --card-bg: rgba(18, 18, 22, 0.92);
         }
 
+        /* Animated Dark Neon Gradient Background */
         body { 
             font-family: 'Permanent Marker', cursive, sans-serif; 
-            background-color: var(--bg-dark); 
+            background: linear-gradient(125deg, #070709, #1b002c, #001a14, #260a00);
+            background-size: 400% 400%;
+            animation: neonPulse 16s ease infinite;
             color: #eeeeee; 
             line-height: 1.5; 
             margin: 0; 
@@ -29,6 +31,13 @@
             max-width: 950px; 
             margin: 0 auto; 
             letter-spacing: 1px;
+            position: relative;
+        }
+
+        @keyframes neonPulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         /* Caution Stripe Divider */
@@ -75,6 +84,66 @@
             margin-top: 15px; 
             text-shadow: 2px 2px 0px var(--traffic-orange);
             letter-spacing: 2px;
+        }
+
+        /* Top Hero Email Subscribe Banner */
+        .hero-subscribe {
+            margin-top: 25px;
+            background: #000;
+            border: 3px solid var(--neon-green);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 6px 6px 0px var(--neon-pink);
+        }
+
+        .hero-subscribe h3 {
+            font-family: 'Nosifer', cursive;
+            color: var(--caution-yellow);
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 0px var(--neon-pink);
+        }
+
+        .hero-subscribe p {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .subscribe-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px;
+            background: #111;
+            border: 2px solid var(--traffic-orange);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+        }
+
+        .subscribe-btn {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.3rem;
+            background: var(--neon-pink);
+            color: #000;
+            border: none;
+            padding: 14px 28px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--caution-yellow);
+            transition: transform 0.1s ease;
+        }
+
+        .subscribe-btn:hover {
+            background: var(--neon-green);
+            transform: translate(-2px, -2px);
         }
 
         /* Section Titles - Graffiti / Tattoo Stencil Style */
@@ -207,6 +276,16 @@
         <div class="tagline">Derelict Couture // Crust Punk // Vapor-Glitch Art</div>
     </header>
 
+    <!-- Top Featured Subscribe Banner -->
+    <div class="hero-subscribe">
+        <h3>SUBSCRIBE TO TRASHCULT'S EMAIL LIST</h3>
+        <p>Get instant alerts on limited merch drops, secret pop-up locations, and VIP discounts.</p>
+        <form action="https://formspree.io/f/Sanchezjadea@gmail.com" method="POST" class="subscribe-form">
+            <input type="email" name="email" class="subscribe-input" placeholder="Enter your email address..." required>
+            <button type="submit" class="subscribe-btn">JOIN THE CULT</button>
+        </form>
+    </div>
+
     <div class="caution-tape"></div>
 
     <!-- Bio Section -->
@@ -267,7 +346,7 @@
     <!-- Contact & Booking Form -->
     <h2>BOOKING & CUSTOM COMMISSIONS</h2>
     <div class="contact-form">
-        <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+        <form action="https://formspree.io/f/Sanchezjadea@gmail.com" method="POST">
             <div class="form-group">
                 <label for="name">Name / Brand</label>
                 <input type="text" id="name" name="name" required placeholder="Who are you?">
@@ -289,16 +368,6 @@
                 <textarea id="message" name="message" rows="4" required placeholder="Tell us about the project or event details..."></textarea>
             </div>
             <button type="submit" class="submit-btn">SEND INQUIRY</button>
-        </form>
-    </div>
-
-    <!-- Join The Cult / Mailing List -->
-    <h2>JOIN THE CULT</h2>
-    <div class="bio-card" style="border-color: var(--neon-pink);">
-        <p style="margin-top:0;">Get notified on private pop-up drops, secret discounts, and one-of-a-kind piece releases.</p>
-        <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <input type="email" name="email" placeholder="Enter your email" required style="flex: 1; padding: 12px; background: #000; border: 2px solid var(--neon-pink); color: #fff; font-family: 'Space Grotesk', sans-serif;">
-            <button type="submit" class="buy-btn" style="padding: 12px 24px;">SUBSCRIBE</button>
         </form>
     </div>
 
