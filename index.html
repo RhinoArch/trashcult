@@ -18,6 +18,9 @@
             --card-bg: rgba(18, 18, 22, 0.92);
         }
 
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
         /* Animated Dark Neon Gradient Background */
         body { 
             font-family: 'Permanent Marker', cursive, sans-serif; 
@@ -158,7 +161,7 @@
             text-shadow: 3px 3px 0px #000, 2px 2px 0px var(--caution-yellow);
         }
 
-        /* Bio Box */
+        /* Bio & DJ Cards */
         .bio-card { 
             background: var(--card-bg); 
             border: 3px solid var(--traffic-orange); 
@@ -166,6 +169,43 @@
             box-shadow: 6px 6px 0px var(--caution-yellow);
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.15rem;
+        }
+
+        .dj-card {
+            background: #000;
+            border: 3px solid var(--cyber-cyan);
+            padding: 25px;
+            text-align: center;
+            box-shadow: 6px 6px 0px var(--neon-pink);
+            margin-top: 25px;
+        }
+
+        .dj-title {
+            font-family: 'Nosifer', cursive;
+            color: var(--neon-green);
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            text-shadow: 3px 3px 0px var(--neon-pink);
+        }
+
+        .dj-btn {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.5rem;
+            background: var(--caution-yellow);
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 5px 5px 0px var(--neon-pink);
+            transition: transform 0.1s ease;
+        }
+
+        .dj-btn:hover {
+            background: var(--neon-green);
+            transform: translate(-3px, -3px);
         }
 
         /* Merch Grid */
@@ -295,6 +335,16 @@
         <p>Expect safety pin construction, high-visibility neon overlays, raw tattoo patches, and handmade streetwear designed for those who find beauty in chaos.</p>
     </div>
 
+    <!-- DJ DUMPSTERFACIAL Section -->
+    <h2>LIVE SOUNDS</h2>
+    <div class="dj-card">
+        <div class="dj-title">DJ DUMPSTERFACIAL</div>
+        <p style="font-family: 'Space Grotesk', sans-serif; color: #ddd; font-size: 1.1rem; margin-top: 10px;">
+            Underground heavy selection, raw industrial beats, post-punk, darkwave, and high-energy club noise. Available for DIY shows, warehouse parties, club nights, and fashion pop-ups.
+        </p>
+        <a href="#booking" class="dj-btn">GET A DUMPSTER FACIAL</a>
+    </div>
+
     <!-- Merch Store Section -->
     <h2>MERCH STORE</h2>
     <div class="grid">
@@ -344,7 +394,7 @@
     </ul>
 
     <!-- Contact & Booking Form -->
-    <h2>BOOKING & CUSTOM COMMISSIONS</h2>
+    <h2 id="booking">BOOKING & COMMISSIONS</h2>
     <div class="contact-form">
         <form action="https://formspree.io/f/Sanchezjadea@gmail.com" method="POST">
             <div class="form-group">
@@ -358,6 +408,7 @@
             <div class="form-group">
                 <label for="inquiry-type">Inquiry Type</label>
                 <select id="inquiry-type" name="type">
+                    <option value="dj-dumpsterfacial">DJ Booking (Dumpster Facial)</option>
                     <option value="pop-up">Pop-Up Vendor Booking</option>
                     <option value="custom">Custom Clothing Commission</option>
                     <option value="general">General Question</option>
@@ -365,7 +416,7 @@
             </div>
             <div class="form-group">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" rows="4" required placeholder="Tell us about the project or event details..."></textarea>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us about the project, venue, or event details..."></textarea>
             </div>
             <button type="submit" class="submit-btn">SEND INQUIRY</button>
         </form>
